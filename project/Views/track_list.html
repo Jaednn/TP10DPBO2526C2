@@ -1,0 +1,62 @@
+<section class="page-header">
+    <div>
+        <h1 class="page-title">{{page_heading}}</h1>
+        <p class="page-subtitle">Menampilkan {{total_tracks_shown}} lagu dari katalog musik</p>
+    </div>
+    <a class="btn-primary" href="index.php?entity=tracks&action=add">+ Tambah Track</a>
+</section>
+
+<section class="toolbar-card">
+    <form class="filter-form" method="GET" action="index.php">
+        <input type="hidden" name="entity" value="tracks">
+        <input type="hidden" name="action" value="list">
+
+        <div class="filter-search">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input type="search" name="q" value="{{search_query}}" placeholder="Cari judul lagu, artis, atau album...">
+        </div>
+
+        <select name="artist_id" aria-label="Filter Artis">
+            <option value="">Semua Artis</option>
+            {{artist_filter_options}}
+        </select>
+
+        <select name="album_id" aria-label="Filter Album">
+            <option value="">Semua Album</option>
+            {{album_filter_options}}
+        </select>
+
+        <select name="genre_id" aria-label="Filter Genre">
+            <option value="">Semua Genre</option>
+            {{genre_filter_options}}
+        </select>
+
+        <div class="filter-buttons">
+            <button type="submit" class="btn-secondary">Filter</button>
+            <a class="btn-ghost" href="index.php?entity=tracks&action=list">Reset</a>
+        </div>
+    </form>
+</section>
+
+<section class="table-card">
+    <div class="table-scroll">
+        <table class="tracks-table">
+            <thead>
+                <tr>
+                    <th class="col-num">#</th>
+                    <th>Judul Lagu</th>
+                    <th>Album</th>
+                    <th>Genre</th>
+                    <th class="col-duration">Durasi</th>
+                    <th class="col-actions">Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{track_rows}}
+            </tbody>
+        </table>
+    </div>
+</section>

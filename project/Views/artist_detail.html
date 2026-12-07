@@ -1,0 +1,52 @@
+<section class="artist-hero-banner">
+    <div class="hero-blur-layer" aria-hidden="true">
+        {{hero_backdrop}}
+        <div class="hero-blur-gradient"></div>
+    </div>
+
+    <div class="hero-foreground">
+        <div class="detail-nav hero-breadcrumb">
+            <a class="back-link" href="index.php?entity=home">&larr; Kembali ke Beranda</a>
+            <span class="detail-crumb-sep">/</span>
+            <a class="back-link-muted" href="index.php?entity=artists&action=list">Daftar Artists</a>
+        </div>
+
+        <div class="artist-hero-center">
+            <div class="hero-circle-frame">
+                {{artist_avatar}}
+            </div>
+            <h1 class="artist-hero-name">{{artist_name}}</h1>
+            <p class="artist-hero-meta">{{artist_meta}}</p>
+            <p class="artist-hero-bio">{{artist_bio}}</p>
+        </div>
+    </div>
+</section>
+
+<section class="artist-highlights">
+    <div class="highlight-latest">
+        <div class="section-head">
+            <h2 class="section-heading">Latest Release</h2>
+        </div>
+        <div class="latest-release-slot">
+            {{latest_release}}
+        </div>
+    </div>
+
+    <div class="highlight-top-songs">
+        <div class="section-head">
+            <h2 class="section-heading">Top Songs</h2>
+        </div>
+        <div class="top-songs-grid">
+            {{top_songs}}
+        </div>
+    </div>
+</section>
+
+<section class="showcase-section">
+    <div class="section-head">
+        <h2 class="section-heading">Albums</h2>
+    </div>
+    <div class="media-grid">
+        {{album_cards}}
+    </div>
+</section>

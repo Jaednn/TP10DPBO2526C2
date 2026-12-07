@@ -1,0 +1,37 @@
+<section class="detail-nav">
+    <a class="back-link" href="index.php?entity=artists&action=detail&id={{artist_id}}">&larr; {{artist_name}}</a>
+    <span class="detail-crumb-sep">/</span>
+    <a class="back-link-muted" href="index.php?entity=albums&action=list">Daftar Albums</a>
+</section>
+
+<section class="album-detail-hero">
+    <div class="album-detail-cover-wrap" data-album-detail-cover>
+        {{album_cover}}
+    </div>
+    <div class="detail-info">
+        <span class="detail-kicker">Album</span>
+        <h1 class="detail-title">{{album_title}}</h1>
+        <p class="detail-artist-link">
+            <a href="index.php?entity=artists&action=detail&id={{artist_id}}">{{artist_name}}</a>
+        </p>
+        <p class="detail-meta">{{album_meta}}</p>
+    </div>
+</section>
+
+<section class="album-tracks-wrap">
+    <div class="table-scroll">
+        <table class="tracks-table tracks-table-frameless">
+            <thead>
+                <tr>
+                    <th class="col-num">#</th>
+                    <th>Judul Lagu</th>
+                    <th>Genre</th>
+                    <th class="col-duration">Durasi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{track_rows}}
+            </tbody>
+        </table>
+    </div>
+</section>

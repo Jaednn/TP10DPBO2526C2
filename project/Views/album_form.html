@@ -1,0 +1,42 @@
+<section class="page-header">
+    <div>
+        <a class="back-link" href="index.php?entity=albums&action=list">&larr; Kembali ke Albums</a>
+        <h1 class="page-title">{{form_title}}</h1>
+        <p class="page-subtitle">{{form_subtitle}}</p>
+    </div>
+</section>
+
+<section class="form-card">
+    <form class="entity-form" action="{{form_action}}" method="POST">
+        <div class="form-grid">
+            <div class="form-field form-field-full">
+                <label for="album-title">Judul Album</label>
+                <input id="album-title" type="text" name="title" value="{{title}}" maxlength="150" placeholder="Contoh: Memorandum" required>
+            </div>
+
+            <div class="form-field">
+                <label for="album-artist">Artis</label>
+                <select id="album-artist" name="artist_id" required>
+                    <option value="">Pilih Artis</option>
+                    {{artist_options}}
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label for="album-year">Tahun Rilis</label>
+                <input id="album-year" type="number" name="release_year" value="{{release_year}}" min="1900" max="2100" required>
+            </div>
+
+            <div class="form-field form-field-full">
+                <label for="album-cover">Nama File Cover (Opsional)</label>
+                <input id="album-cover" type="text" name="cover_file" value="{{cover_file}}" maxlength="255" placeholder="Contoh: memorandum.jpg (simpan file di assets/images/albums/)">
+                <small class="field-hint">Jika file belum tersedia di <code>assets/images/albums/</code>, aplikasi otomatis menampilkan artwork gradient.</small>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <a class="btn-secondary" href="index.php?entity=albums&action=list">Batal</a>
+            <button type="submit" class="btn-primary">Simpan Album</button>
+        </div>
+    </form>
+</section>

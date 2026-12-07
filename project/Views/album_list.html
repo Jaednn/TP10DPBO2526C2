@@ -1,0 +1,28 @@
+<section class="page-header">
+    <div>
+        <h1 class="page-title">{{page_heading}}</h1>
+        <p class="page-subtitle">{{total_albums}} album tersimpan di katalog</p>
+    </div>
+    <a class="btn-primary" href="index.php?entity=albums&action=add">+ Tambah Album</a>
+</section>
+
+<section class="toolbar-card toolbar-compact">
+    <form class="filter-form filter-form-inline" method="GET" action="index.php">
+        <input type="hidden" name="entity" value="albums">
+        <input type="hidden" name="action" value="list">
+
+        <select name="artist_id" aria-label="Filter berdasarkan Artis">
+            <option value="">Semua Artis</option>
+            {{artist_filter_options}}
+        </select>
+
+        <div class="filter-buttons">
+            <button type="submit" class="btn-secondary">Filter</button>
+            <a class="btn-ghost" href="index.php?entity=albums&action=list">Reset</a>
+        </div>
+    </form>
+</section>
+
+<section class="media-grid">
+    {{album_cards}}
+</section>

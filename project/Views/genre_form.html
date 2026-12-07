@@ -1,0 +1,28 @@
+<section class="page-header">
+    <div>
+        <a class="back-link" href="index.php?entity=genres&action=list">&larr; Kembali ke Genres</a>
+        <h1 class="page-title">{{form_title}}</h1>
+        <p class="page-subtitle">{{form_subtitle}}</p>
+    </div>
+</section>
+
+<section class="form-card">
+    <form class="entity-form" action="{{form_action}}" method="POST">
+        <div class="form-grid">
+            <div class="form-field form-field-full">
+                <label for="genre-name">Nama Genre</label>
+                <input id="genre-name" type="text" name="name" value="{{name}}" maxlength="100" placeholder="Contoh: Indie Rock" required>
+            </div>
+
+            <div class="form-field form-field-full">
+                <label for="genre-description">Deskripsi Genre (Opsional)</label>
+                <textarea id="genre-description" name="description" rows="4" placeholder="Karakteristik singkat genre musik...">{{description}}</textarea>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <a class="btn-secondary" href="index.php?entity=genres&action=list">Batal</a>
+            <button type="submit" class="btn-primary">Simpan Genre</button>
+        </div>
+    </form>
+</section>

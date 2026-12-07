@@ -1,0 +1,62 @@
+<section class="page-header">
+    <div>
+        <a class="back-link" href="index.php?entity=tracks&action=list">&larr; Kembali ke Songs</a>
+        <h1 class="page-title">{{form_title}}</h1>
+        <p class="page-subtitle">{{form_subtitle}}</p>
+    </div>
+</section>
+
+<section class="form-card">
+    <form class="entity-form" action="{{form_action}}" method="POST">
+        <div class="form-grid">
+            <div class="form-field form-field-wide">
+                <label for="track-title">Judul Lagu</label>
+                <input id="track-title" type="text" name="title" value="{{title}}" maxlength="150" placeholder="Contoh: Pastikan Riuh Akhiri Malammu" required>
+            </div>
+
+            <div class="form-field">
+                <label for="track-number">Nomor Urut (Track #)</label>
+                <input id="track-number" type="number" name="track_number" value="{{track_number}}" min="1" max="999" required>
+            </div>
+
+            <div class="form-field">
+                <label for="track-duration">Durasi (MM:SS)</label>
+                <input id="track-duration" type="text" name="duration" value="{{duration}}" pattern="\d{1,2}:[0-5]\d" placeholder="04:13" required>
+            </div>
+
+            <div class="form-field">
+                <label for="track-album">Album</label>
+                <select id="track-album" name="album_id" required>
+                    <option value="">Pilih Album</option>
+                    {{album_options}}
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label for="track-genre">Genre</label>
+                <select id="track-genre" name="genre_id" required>
+                    <option value="">Pilih Genre</option>
+                    {{genre_options}}
+                </select>
+            </div>
+
+            <div class="form-field form-field-full">
+                <label for="track-top-rank">Top Song Rank (Opsional)</label>
+                <select id="track-top-rank" name="top_rank">
+                    {{top_rank_options}}
+                </select>
+                <small class="field-hint">Pilih peringkat Top #1&ndash;#5 jika lagu ini ditampilkan pada section Top Songs artis.</small>
+            </div>
+
+            <div class="form-field form-field-full">
+                <label for="track-lyrics">Lirik Lagu (Opsional)</label>
+                <textarea id="track-lyrics" name="lyrics" rows="12" placeholder="Masukkan teks lirik lagu di sini...">{{lyrics}}</textarea>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <a class="btn-secondary" href="index.php?entity=tracks&action=list">Batal</a>
+            <button type="submit" class="btn-primary">Simpan Track</button>
+        </div>
+    </form>
+</section>

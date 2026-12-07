@@ -1,0 +1,44 @@
+<section class="page-header">
+    <div>
+        <a class="back-link" href="index.php?entity=artists&action=list">&larr; Kembali ke Artists</a>
+        <h1 class="page-title">{{form_title}}</h1>
+        <p class="page-subtitle">{{form_subtitle}}</p>
+    </div>
+</section>
+
+<section class="form-card">
+    <form class="entity-form" action="{{form_action}}" method="POST">
+        <div class="form-grid">
+            <div class="form-field form-field-full">
+                <label for="artist-name">Nama Artis</label>
+                <input id="artist-name" type="text" name="name" value="{{name}}" maxlength="150" placeholder="Contoh: Perunggu" required>
+            </div>
+
+            <div class="form-field">
+                <label for="artist-country">Negara Asal</label>
+                <input id="artist-country" type="text" name="country" value="{{country}}" maxlength="100" placeholder="Indonesia" required>
+            </div>
+
+            <div class="form-field">
+                <label for="artist-debut">Tahun Debut</label>
+                <input id="artist-debut" type="number" name="debut_year" value="{{debut_year}}" min="1900" max="2100" required>
+            </div>
+
+            <div class="form-field form-field-full">
+                <label for="artist-image">Nama File Foto Artis (Opsional)</label>
+                <input id="artist-image" type="text" name="image_file" value="{{image_file}}" maxlength="255" placeholder="Contoh: perunggu.jpg (simpan file di assets/images/artists/)">
+                <small class="field-hint">Jika file belum ada di <code>assets/images/artists/</code>, aplikasi menampilkan avatar inisial estetik.</small>
+            </div>
+
+            <div class="form-field form-field-full">
+                <label for="artist-bio">Biografi Singkat (Opsional)</label>
+                <textarea id="artist-bio" name="bio" rows="5" placeholder="Deskripsi singkat perjalanan musik artis...">{{bio}}</textarea>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <a class="btn-secondary" href="index.php?entity=artists&action=list">Batal</a>
+            <button type="submit" class="btn-primary">Simpan Artist</button>
+        </div>
+    </form>
+</section>

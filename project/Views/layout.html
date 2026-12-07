@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{page_title}} — Music Catalog</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar" aria-label="Library Navigation">
+            <div class="sidebar-brand">
+                <span class="brand-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                        <path d="M18 3v12.18A3.5 3.5 0 1 1 16 12V7.2l-7 1.75v8.23A3.5 3.5 0 1 1 7 14V6.5a1 1 0 0 1 .76-.97l9-2.25A1 1 0 0 1 18 3Z"/>
+                    </svg>
+                </span>
+                <div class="brand-copy">
+                    <span class="brand-title">Music</span>
+                    <span class="brand-subtitle">Library Catalog</span>
+                </div>
+            </div>
+
+            <div class="sidebar-top-nav">
+                <nav class="sidebar-nav">
+                    <a class="nav-item {{nav_home_active}}" href="index.php?entity=home">
+                        <span class="nav-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 10.5 12 3l9 7.5"/>
+                                <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>
+                            </svg>
+                        </span>
+                        <span class="nav-text">Beranda</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="sidebar-label">Library</p>
+                <nav class="sidebar-nav">
+                    <a class="nav-item {{nav_tracks_active}}" href="index.php?entity=tracks&action=list">
+                        <span class="nav-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 18V5l12-2v13"/>
+                                <circle cx="6" cy="18" r="3"/>
+                                <circle cx="18" cy="16" r="3"/>
+                            </svg>
+                        </span>
+                        <span class="nav-text">Songs</span>
+                        <span class="nav-count">{{count_tracks}}</span>
+                    </a>
+                    <a class="nav-item {{nav_albums_active}}" href="index.php?entity=albums&action=list">
+                        <span class="nav-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="3"/>
+                                <circle cx="12" cy="12" r="3.5"/>
+                            </svg>
+                        </span>
+                        <span class="nav-text">Albums</span>
+                        <span class="nav-count">{{count_albums}}</span>
+                    </a>
+                    <a class="nav-item {{nav_artists_active}}" href="index.php?entity=artists&action=list">
+                        <span class="nav-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Z"/>
+                                <path d="M5 20a7 7 0 0 1 14 0"/>
+                            </svg>
+                        </span>
+                        <span class="nav-text">Artists</span>
+                        <span class="nav-count">{{count_artists}}</span>
+                    </a>
+                    <a class="nav-item {{nav_genres_active}}" href="index.php?entity=genres&action=list">
+                        <span class="nav-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 6h16M4 12h16M4 18h10"/>
+                            </svg>
+                        </span>
+                        <span class="nav-text">Genres</span>
+                        <span class="nav-count">{{count_genres}}</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="library-summary">
+                    <span class="summary-dot"></span>
+                    <span>Offline MySQL Catalog</span>
+                </div>
+                <p class="summary-caption">{{count_tracks}} lagu &middot; {{count_albums}} album &middot; {{count_artists}} artis</p>
+            </div>
+        </aside>
+
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+        <div class="main-area">
+            <header class="mobile-topbar">
+                <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Buka menu navigasi">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M4 7h16M4 12h16M4 17h16"/>
+                    </svg>
+                </button>
+                <span class="mobile-title">Music Catalog</span>
+            </header>
+
+            <main class="content-wrap">
+                {{flash_banner}}
+                {{content}}
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal Pembaca Lirik -->
+    <div class="modal-backdrop" id="lyrics-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="lyrics-modal-title">
+        <div class="modal-dialog modal-lyrics">
+            <div class="lyrics-modal-header">
+                <div class="lyrics-track-meta">
+                    <div class="lyrics-cover-slot" id="lyrics-cover-slot"></div>
+                    <div class="lyrics-titles">
+                        <span class="lyrics-kicker">Lyrics</span>
+                        <h2 class="lyrics-title" id="lyrics-modal-title">Track Title</h2>
+                        <p class="lyrics-subtitle" id="lyrics-modal-subtitle">Artist &mdash; Album</p>
+                    </div>
+                </div>
+                <div class="lyrics-header-actions">
+                    <a class="btn-chip" id="lyrics-edit-link" href="#">Edit Track</a>
+                    <button type="button" class="modal-close" id="lyrics-modal-close" aria-label="Tutup lirik">&times;</button>
+                </div>
+            </div>
+            <div class="lyrics-modal-body" id="lyrics-modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Hapus -->
+    <div class="modal-backdrop" id="delete-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+        <div class="modal-dialog modal-confirm">
+            <h2 class="confirm-title" id="delete-modal-title">Hapus Data?</h2>
+            <p class="confirm-text">
+                Apakah Anda yakin ingin menghapus <strong id="delete-target-name">item ini</strong>? Tindakan ini tidak dapat dibatalkan.
+            </p>
+            <form id="delete-confirm-form" method="POST" action="">
+                <div class="confirm-actions">
+                    <button type="button" class="btn-secondary" id="delete-modal-cancel">Batal</button>
+                    <button type="submit" class="btn-danger">Hapus</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
