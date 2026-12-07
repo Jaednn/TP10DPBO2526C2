@@ -191,4 +191,6 @@ flowchart LR
 
 Screenrecord demonstrasi program tersimpan di folder `dokumentasi/`:
 
-- 
+https://github.com/user-attachments/assets/458cfe26-b4f7-42ec-8013-e8320a9d7585
+
+
